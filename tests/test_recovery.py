@@ -9,7 +9,7 @@ import unittest
 HERE = Path(__file__).resolve().parent
 
 
-class Recovery(unittest.TestCase):
+class Project(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         tmp = tempfile.TemporaryDirectory(dir=HERE)
@@ -54,6 +54,8 @@ class Recovery(unittest.TestCase):
         args = ("--correction",fix) if fix else ()
         return self.runner("--test",label,*args,"--",sys.executable,"sum.py",reject=reject)
 
+
+class Recovery(Project):
     def test_wrong_output_exit_zero_and_independent_review(self):
         for i in (1,2,3):
             (self.root/"sum.py").write_text(f"print({i})")

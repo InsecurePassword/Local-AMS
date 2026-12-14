@@ -122,7 +122,7 @@ The development loop draws on [Lauren Tan’s pstack](https://github.com/cursor/
 
 Suppose an export should contain six rows and repeatedly returns five. The first wrong result leads to a focused repair. If the check still returns five, the worker tries a different evidence-backed fix. **If the third run is still wrong, an independent reviewer examines the test and its scaffolding before anyone runs it again.**
 
-The reviewer checks the expected result, sample data, mocks, setup, and the exact program being tested. The fixture might contain only five rows. The program might be skipping the last row. The reviewer reports the evidence and leaves the original assertion intact. After a justified correction, the worker checks the affected behavior once. If it still fails, Local AMS holds that check until new evidence changes the diagnosis. Other independent work can continue.
+The reviewer checks the expected result, sample data, mocks, setup, and the exact program being tested. The fixture might contain only five rows. The program might be skipping the last row. The reviewer leaves the original assertion intact. The next repair worker receives the three results, both attempted fixes and the reviewer’s findings. Running a larger test suite cannot override a known hold. After a justified correction, the worker checks the affected behavior once. If it still fails, Local AMS holds that check until new evidence changes the diagnosis. Other independent work can continue.
 
 Only an observed wrong result from running code counts. Missing code, missing tools and failed setup get separate diagnoses. A program can exit successfully and still produce bad output. A verified pass clears that check's failure history for counting purposes. Earlier attempts remain in the work history.
 
@@ -132,7 +132,9 @@ The agent records what it actually observed, including checks run through the ap
 
 Ask for a review with **no project writes** when even private tracking files are off limits. The agent reports its findings in the session. A normal review can still use private project records while keeping your source unchanged.
 
-When a response goes missing, the coordinator checks existing work before repeating a request. A blocked prerequisite needs evidence of fulfillment before dependent tasks can continue. Suggestions and pre-existing issues stay separate from required fixes.
+For a review with fixes, ask the agent to inspect first, repair confirmed issues and check the result. For an inspection alone, it leaves the product untouched.
+
+When a response goes missing, the coordinator checks whether the original process is still running and reconciles its work before retrying. A blocked final review waits for evidence that something changed. If an input changes, only the work that depends on it needs a fresh check. The agent reports unrelated problems it reproduced on the original version separately.
 
 ### Research and setup
 
