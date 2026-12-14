@@ -1,4 +1,4 @@
-# Local AMS user guide
+# Local AMS 1.0 user guide
 
 [Installation and examples](README.md) · [Let your AI install Local AMS](START-HERE.md)
 
@@ -34,7 +34,7 @@ If you installed the previous version with a project or custom location, repeat 
 | Option | Purpose |
 | --- | --- |
 | `--agent` | Include the selectable OpenCode primary. Omit for an existing primary that can delegate. |
-| `--upgrade` | Back up and replace matching components from 1.0.0, the Development build and earlier Integrated releases, including the reverse engineering update. Leave current components in place and refuse modified or unrecognized files. |
+| `--upgrade` | Back up and replace matching components from earlier builds, including the reverse engineering update. Leave current components in place and refuse modified or unrecognized files. |
 | `--check` | Verify the chosen installation without changing it. |
 | `--dry-run` | Check destinations and conflicts without installing. |
 | `--project "path/to/project"` | Install into an existing project's `.opencode` directory. |

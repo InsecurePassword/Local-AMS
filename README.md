@@ -1,4 +1,4 @@
-# Local AMS
+# Local AMS 1.0
 
 Give your coding agent a goal. Local AMS breaks the work into tasks, sends each one to a specialist, and asks a fresh agent to verify the result. It runs **one worker at a time**, so you can use it with a single local model.
 

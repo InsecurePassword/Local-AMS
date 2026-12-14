@@ -1,4 +1,4 @@
-# Install Local AMS for the user
+# Install Local AMS 1.0 for the user
 
 Work on the user's computer, in the account that runs their coding app. Complete the installation and verify it. Use the offline Python installer next to this file. The core includes project workflows, Dalamud plugin development and reverse engineering. The game pack includes all 184 game topics. Project hygiene, work history, rebuild blueprints and focused engineering methods are built into the core. There is no separate activation or registration step. Preserve existing project records, working files, quarantine and archives on upgrade. Never register a second cleanup process or install an extra collection for these features.
 

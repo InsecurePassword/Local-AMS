@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Install Local AMS 1 integrated development build for OpenCode. Python 3.10+ and SQLite required.
+"""Install Local AMS 1.0. Python 3.10+ and SQLite required.
 Installs both skills for the current user by default. No downloads.
 Examples:
     py -3 Install-Local-AMS-Integrated.py --agent --upgrade
@@ -268,13 +268,14 @@ def install(base, selected, hashes, agent, pending, upgrade):
 def main():
     check(sys.version_info >= (3, 10), "Python 3.10 or later is required")
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--version", action="version", version="Local AMS 1.0")
     where = parser.add_mutually_exclusive_group()
     where.add_argument("--project", type=Path, help="Existing project root (installs into .opencode)")
     where.add_argument("--config-root", type=Path, help="Custom OpenCode configuration root")
     which = parser.add_mutually_exclusive_group()
     which.add_argument("--core-only", action="store_true", help="Select only local-ams")
     which.add_argument("--game-only", action="store_true", help="Select only local-ams-gamedev")
-    parser.add_argument("--upgrade", action="store_true", help="Back up and replace recognized 1.0.0, development or integrated components")
+    parser.add_argument("--upgrade", action="store_true", help="Back up and replace recognized components from earlier builds")
     parser.add_argument("--agent", action="store_true", help="Also add or verify the optional ams-orchestrator primary")
     parser.add_argument("--check", action="store_true", help="Verify selected components without writing")
     parser.add_argument("--dry-run", action="store_true", help="Validate payload and destinations without writing")
@@ -296,13 +297,13 @@ def main():
         del files[CORE]
     if args.core_only:
         del files[GAME]
-    print("Local AMS 1 integrated development build")
+    print("Local AMS 1.0")
     if CORE in files:
         print(f"Core | {len(files[CORE])} files | 67 roles")
     if GAME in files:
         print(f"Game development | {len(files[GAME])} files | 18 roles | 184 on-demand specialists")
     if args.game_only:
-        print("Use the development core alongside this skill for Local AMS coordination.")
+        print("Use the Local AMS core alongside this skill for Local AMS coordination.")
     pending, upgrade = plan(base, files, hashes, agent, args)
     if args.check:
         print("Verified.")
