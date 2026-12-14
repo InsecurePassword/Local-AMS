@@ -1,2 +1,80 @@
-# Local-AMS
-AMS skill for local AI agents
+# Local AMS
+
+Give your coding agent a goal. Local AMS breaks the work into tasks, sends each one to a specialist, and asks a fresh agent to verify the result. It runs **one worker at a time**, so you can use it with a single local model.
+
+**[Download Local AMS](https://github.com/InsecurePassword/Local-AMS/raw/refs/heads/main/Local-AMS-Integrated.zip)** · [Read the guide](Local-AMS-Integrated-Guide.md) · [AI installation instructions](START-HERE.md)
+
+Use it for everyday coding, bug fixes, reviews, and game development. The included game pack covers **184 Godot, Bevy, and shared topics**. Workers pull in the guidance they need as they go. You only install the core and one game pack.
+
+## Let your AI install it
+
+Download the ZIP above and give it to an agent that can work with files on your computer. Tell it which app you use.
+
+> Install Local AMS for OpenCode on this computer. Extract the ZIP, follow START-HERE.md, preserve my settings, and verify that the skills are available.
+
+Replace **OpenCode** with your app's name. You can also name several apps and ask for one shared installation where possible.
+
+## Install it yourself
+
+You need [Python 3.10 or newer](https://www.python.org/downloads/) and an agent that can run commands. The full coordinator also needs permission to start subagents. If your app can only load skills, you can still use the game pack directly.
+
+Extract the ZIP and open a terminal in the extracted folder. Choose the setup that fits your app. On macOS and Linux, use `python3` instead of `py -3`. The same commands also update a previous supported installation.
+
+### OpenCode
+
+```sh
+py -3 Install-Local-AMS-Integrated.py --agent --upgrade
+```
+
+Open your project, select **ams-orchestrator**, and describe what you want done. Your usual default agent stays in place.
+
+### Codex, Gemini CLI, Qwen Code, Cursor, GitHub Copilot, Pi, Kilo Code, Goose and more
+
+These apps can share one installation under your home folder. Run this **once** in PowerShell, Bash, or Zsh.
+
+```sh
+py -3 Install-Local-AMS-Integrated.py --config-root "$HOME/.agents" --upgrade
+```
+
+Start a fresh session in your project. Use the first column to find your app. If it asks for permission to delegate work, enable subagents for the task.
+
+| App | How to start |
+| --- | --- |
+| Codex CLI | Type `$local-ams` followed by your request. |
+| Gemini CLI | Check `/skills list`, then ask Gemini to use Local AMS. |
+| Qwen Code | Open `/skills`, look for `local-ams`, then describe your task. |
+| Cursor | In Agent chat, type `/local-ams` and your goal, or ask for Local AMS by name. |
+| GitHub Copilot CLI or VS Code | Open an agent session and ask it to use Local AMS for the current workspace. |
+| Pi | Use `/skill:local-ams` with a subagent extension, or `/skill:local-ams-gamedev` for a game question. |
+| Kilo Code, Goose, Windsurf or Devin Local | In an agent session, ask to use `local-ams` or `local-ams-gamedev` by name. |
+
+### Claude Code and Cline
+
+Use the command for your app in PowerShell, Bash, or Zsh.
+
+| App | Install | Start |
+| --- | --- | --- |
+| Claude Code | `py -3 Install-Local-AMS-Integrated.py --config-root "$HOME/.claude" --upgrade` | Type `/local-ams` followed by your goal. |
+| Cline | `py -3 Install-Local-AMS-Integrated.py --config-root "$HOME/.cline" --upgrade` | Enable Skills if needed, then ask Cline to use Local AMS in Act mode. |
+
+**Using another app?** If it reads Agent Skills, install into the folder that contains its `skills` directory. See [other setups and troubleshooting](Local-AMS-Integrated-Guide.md#other-setups). For Ollama, LM Studio or another model server, install Local AMS in the coding app connected to the server.
+
+## Try it
+
+**Fix a bug**
+
+> Use Local AMS to reproduce the crash when I reopen a saved project, fix the cause, and verify that old saves still load.
+
+**Work on a game**
+
+> Use Local AMS to fix double jumps when I press jump just before landing. Keep the current Godot version and movement feel. Test on a moving platform.
+
+**Use the game pack on its own**
+
+> Use local-ams-gamedev to review how my Bevy game saves progress. Explain what could go wrong if saving is interrupted. Don't change any files.
+
+The game pack can work with [GDHarness](https://github.com/Aureliolo/gdharness) and [Godot AI](https://github.com/hi-godot/godot-ai) if you already use them. Both are optional.
+
+## Credits
+
+Local AMS uses the [MIT license](LICENSE). The bundled [Game Dev Agentic Skills](https://github.com/thedivergentai/Game-Dev-Agentic-Skills) collection by Divergent AI retains its [LGPL v3 license](licenses/LGPL-3.md).
