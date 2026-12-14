@@ -118,6 +118,22 @@ For smaller coding jobs the agent also tracks the requested result. Discovery al
 
 The development loop draws on [Lauren Tan’s pstack](https://github.com/cursor/plugins/tree/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack). It uses focused experiments, reusable regression checks, performance comparisons and explicit decision records. Specialists consult the relevant methods on demand. The existing coordinator handles continuation, with one active worker. No additional model, scheduled job or pstack installation is needed.
 
+### When a test keeps giving the wrong result
+
+Suppose an export should contain six rows and repeatedly returns five. The first wrong result leads to a focused repair. If the check still returns five, the worker tries a different evidence-backed fix. **If the third run is still wrong, an independent reviewer examines the test and its scaffolding before anyone runs it again.**
+
+The reviewer checks the expected result, sample data, mocks, setup, and the exact program being tested. The fixture might contain only five rows. The program might be skipping the last row. The reviewer reports the evidence and leaves the original assertion intact. After a justified correction, the worker checks the affected behavior once. If it still fails, Local AMS holds that check until new evidence changes the diagnosis. Other independent work can continue.
+
+Only an observed wrong result from running code counts. Missing code, missing tools and failed setup get separate diagnoses. A program can exit successfully and still produce bad output. A verified pass clears that check's failure history for counting purposes. Earlier attempts remain in the work history.
+
+The agent records what it actually observed, including checks run through the app's own tools. Local AMS cannot see commands an app runs privately or results the agent never reports. This safeguard follows a particular behavior across workers and restarts. It doesn't limit project length, tokens or the number of different checks.
+
+### Reviews and recovery
+
+Ask for a review with **no project writes** when even private tracking files are off limits. The agent reports its findings in the session. A normal review can still use private project records while keeping your source unchanged.
+
+When a response goes missing, the coordinator checks existing work before repeating a request. A blocked prerequisite needs evidence of fulfillment before dependent tasks can continue. Suggestions and pre-existing issues stay separate from required fixes.
+
 ### Research and setup
 
 > Find out which PDF library fits this app's existing runtime. Compare the two options in our notes, test the most promising one with a small local sample and explain what remains uncertain. Leave project files unchanged.
@@ -245,3 +261,15 @@ if ($state.run) { py -3 $core history --limit 3 }
 [Game Dev Agentic Skills by Divergent AI](https://github.com/thedivergentai/Game-Dev-Agentic-Skills) supplies 100 Godot topics, 83 Bevy topics and a shared reader. All the original guides, references and scripts are included offline under [LGPL v3](licenses/LGPL-3.md). You can read a topic without running any of its example scripts.
 
 The installer has been tested in temporary Linux folders and the game workflow has been exercised in headless Godot. The other app setups use their documented skills folders. Actual delegation and editor connections depend on your installed app and permissions.
+
+## Remove Local AMS
+
+Wait for active workers and tools to finish. Use the same installation folder and component options as before. For example, to preview removing both skills and the optional OpenCode primary from the default location, run
+
+```powershell
+py -3 Install-Local-AMS-Integrated.py --uninstall --agent --dry-run
+```
+
+Check the paths, then repeat without `--dry-run`. Omit `--agent` to keep the primary. Use `--core-only` or `--game-only` to remove just that skill. Include your original `--project` or `--config-root` option for a custom location.
+
+The installer moves recognized, unchanged components to `.local-ams-backups/removed-*` in the configuration folder. It stops if a selected component has custom changes. Project history, app settings and previous backups stay in place. Only one installer can change a location at a time. If another update is running, wait for it to finish and try again.

@@ -6,6 +6,8 @@ Give your coding agent a goal. Local AMS breaks the work into tasks, sends each 
 
 Use it for coding, bug fixes, reviews and game development. For [projects with several deliverables](Local-AMS-Integrated-Guide.md#projects-with-several-deliverables), Local AMS tracks what still needs work and what has passed its checks.
 
+**If the same behavior gives the wrong result three times**, Local AMS pauses that check and sends the test and its setup to an independent reviewer. Missing code and tools are diagnosed separately. [How repeated failures are handled](Local-AMS-Integrated-Guide.md#when-a-test-keeps-giving-the-wrong-result)
+
 **Project hygiene is automatic in Local AMS.** Each worker gets dedicated folders inside the project. Old test output can be compressed once it is no longer needed. The [work history and rebuild blueprint](Local-AMS-Integrated-Guide.md#history-and-rebuilding) help you trace decisions and recreate a project later. [See how files are organized](Local-AMS-Integrated-Guide.md#where-work-files-go).
 
 The core includes [FFXIV Dalamud plugin development](Local-AMS-Integrated-Guide.md#ffxiv-dalamud-plugin-development) and [reverse engineering](Local-AMS-Integrated-Guide.md#reverse-engineering). Both load on demand. No separate skills or MCP server are required.
