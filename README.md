@@ -81,10 +81,6 @@ Use the command for your app in PowerShell, Bash, or Zsh.
 
 > Use Local AMS to build a local website preview, check it on desktop and mobile, and review its titles, links and search metadata. Keep it private.
 
-**Update a Dalamud plugin**
-
-> Use Local AMS to fix my FFXIV Dalamud plugin after the patch. Preserve my settings and test offline. Leave the game closed.
-
 **Understand an old file format**
 
 > Use Local AMS to compare these two saves from my game. Can you tell where the level number is stored? Show the evidence and flag any guesses. Leave the files untouched and don't run the game.
