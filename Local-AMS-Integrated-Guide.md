@@ -112,7 +112,11 @@ Describe the outcome, how you will know it works and any limits. Local AMS can t
 
 > Use Local AMS to track this as one project. Add CSV export, update the help page and give me a sample file. Check that fields containing commas and accented characters survive a round trip. Keep the work local.
 
-The coordinator records each requirement and gives one specialist at a time the work it can start. If the export works but the help page is missing, the project stays open. If the file format changes, the coordinator revisits the checks that depended on it. A fresh reviewer checks the final result against your original request.
+The coordinator records each requirement. Local work starts with one specialist by default. Ask for “up to two workers” to let independent tasks run together. You can change the count mid-project. Lowering it lets active workers finish.
+
+In frontier mode, “use a swarm” or “Zergling Rush” asks AMS to fill available capacity and immediately pick up newly independent work. This can increase usage considerably. Swarm is unavailable in local and local-frontier modes. The app must already support your chosen service and concurrent workers. The ledger never signs you in or changes providers.
+
+Workers can investigate separate questions or edit separate areas. Shared changes and final verification still wait their turn. If the export works but the help page is missing, the project stays open. If the file format changes, the coordinator revisits the checks that depended on it. A fresh reviewer checks the final result against your original request.
 
 For smaller coding jobs the agent also tracks the requested result. Discovery alone cannot complete a fix. When a file recorded as a test input changes, AMS flags the affected check for review. For instance, a settings screen may update correctly while reopening the app still loses the setting.
 
@@ -174,7 +178,7 @@ Use the core skill, `local-ams`, to document a format, preserve old data or make
 
 > Use Local AMS to document the level number in these two saves from my game. One is from level 3 and one is from level 4. Compare the files without changing them or running the game. Tell me what another sample could confirm.
 
-Local AMS assigns one worker at a time. You can ask in plain language and let it choose each role.
+Reverse engineering assignments run one at a time. You can ask in plain language and let it choose each role.
 
 1. **A41 investigates.** It records where it found each clue and separates observations from guesses. For example, several values might change between saves. A change from 3 to 4 alone cannot establish which value tracks the level.
 2. **A42 checks the findings independently.** In the dedicated reverse engineering workflow, once A41 submits its findings, Local AMS automatically gives a fresh reviewer a reference to the saved findings and checks that they stay unchanged during review. A42 checks the original evidence without editing it and reports which claims hold up, which fail and which remain uncertain.
@@ -212,7 +216,7 @@ Some apps include descriptions of every enabled tool in the model's context, eve
 
 The coordinator identifies the game root and active workflow through a worker. For a Godot 2D controller, a controls worker can receive `godot-characterbody-2d`, check how a buffered input is consumed, and compare landings at different frame rates. If the problem moves to action mapping, that worker can consult input handling at that point. You do not need to specify a specialist, genre, version flag or install command for each change.
 
-Local AMS continues to use one worker at a time. A specialist combines that worker's assignment and authority with a focused method, a check and access to the full original source for that topic. The ordinary native skill discovery path remains available for new tools and other domains.
+Shared game resources have one owner at a time. A specialist combines that worker's assignment and authority with a focused method, a check and access to the full original source for that topic. The ordinary native skill discovery path remains available for new tools and other domains.
 
 ## What reaches the model
 

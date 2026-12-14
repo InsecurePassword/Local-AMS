@@ -1,6 +1,6 @@
 # Local AMS 1.0
 
-Give your coding agent a goal. Local AMS breaks the work into tasks, sends each one to a specialist, and asks a fresh agent to verify the result. It runs **one worker at a time**, so you can use it with a single local model.
+Give your coding agent a goal. Local AMS breaks the work into tasks, sends each one to a specialist, and asks a fresh agent to verify the result. It uses **one worker by default**. Ask for “up to two workers on independent tasks” to run more where your app supports it. In frontier mode, explicitly requesting a swarm fills available capacity with useful work.
 
 **[Download Local AMS](https://github.com/InsecurePassword/Local-AMS/raw/refs/heads/main/Local-AMS-Integrated.zip)** · [Read the guide](Local-AMS-Integrated-Guide.md) · [AI installation instructions](START-HERE.md)
 
