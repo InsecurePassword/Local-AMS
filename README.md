@@ -4,7 +4,9 @@ Give your coding agent a goal. Local AMS breaks the work into tasks, sends each 
 
 **[Download Local AMS](https://github.com/InsecurePassword/Local-AMS/raw/refs/heads/main/Local-AMS-Integrated.zip)** · [Read the guide](Local-AMS-Integrated-Guide.md) · [AI installation instructions](START-HERE.md)
 
-Use it for everyday coding, bug fixes, reviews, and game development. The included game pack covers **184 Godot, Bevy, and shared topics**. Workers pull in the guidance they need as they go. You only install the core and one game pack.
+Use it for everyday coding, bug fixes, reviews, and game development.
+
+All **184 Godot, Bevy, and shared topics** in the game pack come from [Game Dev Agentic Skills](https://github.com/thedivergentai/Game-Dev-Agentic-Skills), created by [Divergent AI](https://github.com/thedivergentai) and its contributors. Local AMS loads their guidance as needed, so you only install the core and one game pack.
 
 ## Let your AI install it
 
