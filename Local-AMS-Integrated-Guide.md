@@ -1,4 +1,4 @@
-# Local AMS · Integrated game specialists
+# Local AMS · Installation, reverse engineering and game development
 
 [Installation and examples](README.md) · [Let your AI install Local AMS](START-HERE.md)
 
@@ -6,10 +6,10 @@
 
 For most apps, use the [installation table](README.md#install-it-yourself). The installer accepts a custom configuration folder. If your app looks for skills in `MyApp/skills`, give the installer the `MyApp` folder. It creates the two skill folders inside it. Only OpenCode uses the optional primary agent.
 
-For example, to share skills with compatible apps in just one project, replace the sample path with your project's path.
+To share skills with compatible apps in just one project, open a terminal in the project folder and run the installer from its download location. Replace the example installer path with yours.
 
 ```powershell
-py -3 Install-Local-AMS-Integrated.py --config-root "C:/Projects/MyGame/.agents" --upgrade
+py -3 "path/to/Install-Local-AMS-Integrated.py" --config-root ".agents" --upgrade
 ```
 
 In a fresh session ask the agent to list the available Local AMS skills. Look for `local-ams` and `local-ams-gamedev`. If one is missing, check the active project, skills settings and whether a project copy is taking priority. If your app can load skills but cannot start workers, ask for `local-ams-gamedev` directly. A model chat window without file or command access cannot run the coordinator.
@@ -32,14 +32,52 @@ If you installed the previous version with a project or custom location, repeat 
 | Option | Purpose |
 | --- | --- |
 | `--agent` | Include the selectable OpenCode primary. Omit for an existing primary that can delegate. |
-| `--upgrade` | Back up and replace matching components from the original 1.0.0 or previous Development build. Refuse modified or unrecognized files. |
+| `--upgrade` | Back up and replace matching components from 1.0.0, the Development build or the previous Integrated release. Leave current components in place and refuse modified or unrecognized files. |
 | `--check` | Verify the chosen installation without changing it. |
 | `--dry-run` | Check destinations and conflicts without installing. |
-| `--project "G:\Games\My Project"` | Install into this existing project's .opencode directory. |
-| `--config-root "G:\Tools\OpenCode"` | Choose a custom configuration root. |
+| `--project "path/to/project"` | Install into an existing project's `.opencode` directory. |
+| `--config-root "path/to/config"` | Choose a custom configuration root. |
 | `--core-only` or `--game-only` | Update just one component. Use the matching pair for automatic task routing. |
 
 If you need to roll back, stop active work, move just the newly installed components out of the skills directory and restore the previous components from `.local-ams-backups/prior-*` under the configuration root. Leave other skills and your project's `.local-ams` history in place.
+
+## Reverse engineering
+
+Use the core skill, `local-ams`, to document a format, preserve old data or make software work together. Tell it which files you have permission to inspect, what you already know and what it may change. If you have a saved analysis project, identify the version that contains your notes.
+
+> Use Local AMS to document the level number in these two saves from my game. One is from level 3 and one is from level 4. Compare the files without changing them or running the game. Tell me what another sample could confirm.
+
+Local AMS assigns one worker at a time. You can ask in plain language and let it choose each role.
+
+1. **A41 investigates.** It records where it found each clue and separates observations from guesses. For example, several values might change between saves. A change from 3 to 4 alone cannot establish which value tracks the level.
+2. **A42 checks the findings independently.** Once A41 submits its findings, Local AMS automatically gives a fresh reviewer a reference to the saved findings and checks that they stay unchanged during review. A42 checks the original evidence without editing it and reports which claims hold up, which fail and which remain uncertain.
+3. **A19 verifies the result.** After any requested corrections and rechecks, a fresh verifier compares the whole result with your original goal. A completed review can still uncover errors.
+
+For an **audit only**, provide the existing claims and their original evidence. Local AMS starts with A42 and skips repairs. A19 checks whether the report covers your request, even when the report finds mistakes.
+
+> Use Local AMS to audit only the attached description of our save format against these sample saves. List any unsupported claims and show the evidence. Leave the description and saves unchanged.
+
+### Using REA without an MCP server
+
+Only the two RE roles look for [REA by morluto](https://github.com/morluto/rea). If the [REA CLI](https://github.com/morluto/rea/blob/main/docs/getting-started/cli.md) is installed, the worker runs it directly. It looks up relevant commands in small groups, keeps large reports in authorized files and passes the next worker only the details it needs. This also lets a worker discover new commands as you update REA.
+
+If you already use REA, make its trusted `rea` or `rea-agents` launcher available on your app’s PATH. For a portable copy, you can give the agent the path to the launcher or set `LOCAL_AMS_REA` to its absolute path before starting your app. Keep the launcher outside the project being inspected. To add REA separately, see its [installation guide](https://github.com/morluto/rea/blob/main/docs/getting-started/installation.md). The Local AMS installer leaves your existing tools alone.
+
+Commands run in separate processes. Some operations need additional analysis software, a saved project or an ongoing session. Local AMS checks what the installed tools actually support. It keeps any unsupported claim open and tells you what evidence is missing.
+
+### When REA is unavailable
+
+Workers can use the built-in file reader and other permitted local tools. [LeanREA by aicodeking](https://github.com/aicodeking/leanrea) inspired this approach.
+
+The reader checks a small part of a file without running it. A sample can show the bytes at one location. It cannot establish the layout of every save or recover notes held only in a saved analysis project. If a check needs an unavailable project or tool, or lacks permission, Local AMS reports what it could not verify. It will not use local tools to get around a restriction.
+
+Keep originals intact and use a working copy for any authorized edits. Running a program, loading its code, attaching to a running process or contacting a live service requires explicit permission. This workflow excludes bypassing protections, recovering secrets, finding vulnerabilities and building exploits.
+
+### Optional REA MCP
+
+Local AMS does not register an MCP server. It uses [REA MCP by morluto](https://github.com/morluto/rea) only if you explicitly ask for it and your app already makes it available. Neither REA nor LeanREA is required. If a check specifically requires REA, local file samples cannot replace it.
+
+Some apps include descriptions of every enabled tool in the model's context, even when a task never uses those tools. If you already have REA MCP enabled and want to keep those descriptions out of your conversations, disable that server in your app's MCP settings and start a fresh session. Local AMS leaves those settings alone.
 
 ## Give it an outcome
 

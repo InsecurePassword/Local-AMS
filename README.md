@@ -4,7 +4,7 @@ Give your coding agent a goal. Local AMS breaks the work into tasks, sends each 
 
 **[Download Local AMS](https://github.com/InsecurePassword/Local-AMS/raw/refs/heads/main/Local-AMS-Integrated.zip)** · [Read the guide](Local-AMS-Integrated-Guide.md) · [AI installation instructions](START-HERE.md)
 
-Use it for everyday coding, bug fixes, reviews, and game development.
+Use it for everyday coding, bug fixes, reviews, game development, and [reverse engineering](Local-AMS-Integrated-Guide.md#reverse-engineering). To document an old file format or check someone else's findings, Local AMS loads its RE tools on demand. It uses the [REA command line](https://github.com/morluto/rea) when installed and falls back to local file checks when it can. No MCP server is required.
 
 All **184 Godot, Bevy, and shared topics** in the game pack come from [Game Dev Agentic Skills](https://github.com/thedivergentai/Game-Dev-Agentic-Skills), created by [Divergent AI](https://github.com/thedivergentai) and its contributors. Local AMS loads their guidance as needed, so you only install the core and one game pack.
 
@@ -67,6 +67,10 @@ Use the command for your app in PowerShell, Bash, or Zsh.
 
 > Use Local AMS to reproduce the crash when I reopen a saved project, fix the cause, and verify that old saves still load.
 
+**Understand an old file format**
+
+> Use Local AMS to compare these two saves from my game. Can you tell where the level number is stored? Show the evidence and flag any guesses. Leave the files untouched and don't run the game.
+
 **Work on a game**
 
 > Use Local AMS to fix double jumps when I press jump just before landing. Keep the current Godot version and movement feel. Test on a moving platform.
@@ -80,3 +84,5 @@ The game pack can work with [GDHarness](https://github.com/Aureliolo/gdharness) 
 ## Credits
 
 Local AMS uses the [MIT license](LICENSE). The bundled [Game Dev Agentic Skills](https://github.com/thedivergentai/Game-Dev-Agentic-Skills) collection by Divergent AI retains its [LGPL v3 license](licenses/LGPL-3.md).
+
+Thanks to [morluto and the REA contributors](https://github.com/morluto/rea) for the command-line tools and to [aicodeking’s LeanREA](https://github.com/aicodeking/leanrea) for inspiring the local fallback.
