@@ -1,6 +1,8 @@
-# Local AMS · Installation, reverse engineering and game development
+# Local AMS user guide
 
 [Installation and examples](README.md) · [Let your AI install Local AMS](START-HERE.md)
+
+[Project workflows](#projects-with-several-deliverables) · [FFXIV Dalamud plugins](#ffxiv-dalamud-plugin-development) · [Reverse engineering](#reverse-engineering) · [Game development](#give-it-an-outcome)
 
 ## Other setups
 
@@ -32,7 +34,7 @@ If you installed the previous version with a project or custom location, repeat 
 | Option | Purpose |
 | --- | --- |
 | `--agent` | Include the selectable OpenCode primary. Omit for an existing primary that can delegate. |
-| `--upgrade` | Back up and replace matching components from 1.0.0, the Development build or the previous Integrated release. Leave current components in place and refuse modified or unrecognized files. |
+| `--upgrade` | Back up and replace matching components from 1.0.0, the Development build and earlier Integrated releases, including the reverse engineering update. Leave current components in place and refuse modified or unrecognized files. |
 | `--check` | Verify the chosen installation without changing it. |
 | `--dry-run` | Check destinations and conflicts without installing. |
 | `--project "path/to/project"` | Install into an existing project's `.opencode` directory. |
@@ -40,6 +42,46 @@ If you installed the previous version with a project or custom location, repeat 
 | `--core-only` or `--game-only` | Update just one component. Use the matching pair for automatic task routing. |
 
 If you need to roll back, stop active work, move just the newly installed components out of the skills directory and restore the previous components from `.local-ams-backups/prior-*` under the configuration root. Leave other skills and your project's `.local-ams` history in place.
+
+## Projects with several deliverables
+
+Describe the outcome, how you will know it works and any limits. Local AMS can track a larger project across multiple assignments. You can still ask for a quick fix without setting up a project plan.
+
+> Use Local AMS to track this as one project. Add CSV export, update the help page and give me a sample file. Check that fields containing commas and accented characters survive a round trip. Keep the work local.
+
+The coordinator records each requirement and gives one specialist at a time the work it can start. If the export works but the help page is missing, the project stays open. If the file format changes, the coordinator revisits the checks that depended on it. A fresh reviewer checks the final result against your original request.
+
+### Research and setup
+
+> Find out which PDF library fits this app's existing runtime. Compare the two options in our notes, test the most promising one with a small local sample and explain what remains uncertain. Leave project files unchanged.
+
+Local AMS looks for tools already available and checks that they work. For an unfamiliar choice, it compares source material with the project and tests the important assumptions where possible. If setup needs additional access, the agent explains what it needs and continues independent work within your permissions.
+
+### Websites and releases
+
+> Build a local preview of our product site. Check navigation on mobile, keyboard access, links and technical SEO. Give me a release checklist and keep the site private.
+
+The website workflow covers content, layout and the actions a visitor needs to complete. For search engine optimization (SEO), it can check page titles, canonical URLs, the sitemap and crawler instructions. The report distinguishes local checks from live results. A preview cannot establish that a search engine has indexed a page.
+
+Request publication separately or include the exact destination in your goal. Local AMS checks permission before publishing and verifies the result at the destination when access allows. If a connection drops during an upload, the agent checks what arrived before retrying. Payments and domain registration stay with you.
+
+### Pausing and resuming
+
+Ask the coordinator to pause. When you're ready, reopen the same project and tell it to resume. It checks the previous worker's status, saved results and outstanding work before continuing. Automatic continuation depends on your app returning control to the coordinator. The installer starts no background service.
+
+## FFXIV Dalamud plugin development
+
+Open your plugin repository and mention **Dalamud** in your request. The core loads the plugin guidance only for relevant work. There is no extra skill to install or enable. The Godot and Bevy game pack is optional for plugin work.
+
+> Use Local AMS to update this FFXIV Dalamud plugin after the patch. Keep the current release channel and preserve existing settings. Build and test offline. Tell me what still needs an in-game check.
+
+The specialist checks the project's references, SDK and dependencies against the intended game build, platform and Dalamud version. If the target is unclear, it can still investigate the source and run isolated checks. It records what remains unknown. A successful build alone leaves in-game compatibility unverified.
+
+You can also ask for a new plugin, a focused customization or a catalog comparison.
+
+> Compare these two plugin catalogs. Show which entries changed channels or versions. Leave my installed plugins and feeds alone.
+
+Catalog listings, installed versions and results from a tested build are tracked separately. Reviewing a catalog never installs or enables its entries. The Local AMS installer leaves FFXIV, Dalamud and your plugins untouched. Using the game, changing release channels or submitting a plugin requires separate permission and a check of the relevant rules.
 
 ## Reverse engineering
 

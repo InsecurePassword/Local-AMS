@@ -4,7 +4,9 @@ Give your coding agent a goal. Local AMS breaks the work into tasks, sends each 
 
 **[Download Local AMS](https://github.com/InsecurePassword/Local-AMS/raw/refs/heads/main/Local-AMS-Integrated.zip)** · [Read the guide](Local-AMS-Integrated-Guide.md) · [AI installation instructions](START-HERE.md)
 
-Use it for everyday coding, bug fixes, reviews, game development, and [reverse engineering](Local-AMS-Integrated-Guide.md#reverse-engineering). To document an old file format or check someone else's findings, Local AMS loads its RE tools on demand. It uses the [REA command line](https://github.com/morluto/rea) when installed and falls back to local file checks when it can. No MCP server is required.
+Use it for coding, bug fixes, reviews and game development. For [projects with several deliverables](Local-AMS-Integrated-Guide.md#projects-with-several-deliverables), Local AMS tracks what still needs work and what has passed its checks.
+
+The core includes [FFXIV Dalamud plugin development](Local-AMS-Integrated-Guide.md#ffxiv-dalamud-plugin-development) and [reverse engineering](Local-AMS-Integrated-Guide.md#reverse-engineering). Both load on demand. No separate skills or MCP server are required.
 
 All **184 Godot, Bevy, and shared topics** in the game pack come from [Game Dev Agentic Skills](https://github.com/thedivergentai/Game-Dev-Agentic-Skills), created by [Divergent AI](https://github.com/thedivergentai) and its contributors. Local AMS loads their guidance as needed, so you only install the core and one game pack.
 
@@ -67,9 +69,19 @@ Use the command for your app in PowerShell, Bash, or Zsh.
 
 > Use Local AMS to reproduce the crash when I reopen a saved project, fix the cause, and verify that old saves still load.
 
+**Build a project**
+
+> Use Local AMS to build a local website preview, check it on desktop and mobile, and review its titles, links and search metadata. Keep it private.
+
+**Update a Dalamud plugin**
+
+> Use Local AMS to fix my FFXIV Dalamud plugin after the patch. Preserve my settings and test offline. Leave the game closed.
+
 **Understand an old file format**
 
 > Use Local AMS to compare these two saves from my game. Can you tell where the level number is stored? Show the evidence and flag any guesses. Leave the files untouched and don't run the game.
+
+Local AMS uses the [REA command line](https://github.com/morluto/rea) when installed and falls back to local file checks when it can.
 
 **Work on a game**
 
