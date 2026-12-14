@@ -2,7 +2,7 @@
 
 [Installation and examples](README.md) · [Let your AI install Local AMS](START-HERE.md)
 
-[Project workflows](#projects-with-several-deliverables) · [FFXIV Dalamud plugins](#ffxiv-dalamud-plugin-development) · [Reverse engineering](#reverse-engineering) · [Game development](#give-it-an-outcome)
+[Work folders](#where-work-files-go) · [History and rebuilding](#history-and-rebuilding) · [Project workflows](#projects-with-several-deliverables) · [FFXIV Dalamud plugins](#ffxiv-dalamud-plugin-development) · [Reverse engineering](#reverse-engineering) · [Game development](#give-it-an-outcome)
 
 ## Other setups
 
@@ -43,6 +43,69 @@ If you installed the previous version with a project or custom location, repeat 
 
 If you need to roll back, stop active work, move just the newly installed components out of the skills directory and restore the previous components from `.local-ams-backups/prior-*` under the configuration root. Leave other skills and your project's `.local-ams` history in place.
 
+## Where work files go
+
+Open the project folder and use Local AMS as usual. File organization is active for every AMS assignment. The core gives each attempt its own work ID, even when a different model retries it. It leaves existing source, assets, build outputs, permanent tests and package layouts where the project expects them.
+
+| Project folder | Contents |
+| --- | --- |
+| `tmp` | Short-lived scratch files and tool caches |
+| `tmplogs` | Test output, diagnostics and traces |
+| `test-tools` | Temporary test utilities |
+| `scaffolding` | Tools needed throughout development |
+| `tmpartifacts` | Other intermediate files |
+| `dependencies` | Local dependencies when the package manager supports that layout |
+| `.local-ams` | Private coordination, history, map, evidence, blueprint and archives |
+
+The project also has a private inventory named `.project-hygiene-…json`. Keep it with the project. Back it up with the private records. Exclude local records and temporary output from commits, shared builds and cleanup utilities. If you already use Project Hygiene, Local AMS can reuse its matching inventory. Avoid running two cleanup processes together.
+
+The command runner redirects temporary folders for the process it launches and refuses drive roots. It leaves your computer's global settings alone. A program can still use a hardcoded path, and a harness can write its own logs outside the project. For strict containment use a filesystem sandbox with the project as its only writable location. Sessions outside Local AMS do not inherit these controls.
+
+### Compress once the work is finished
+
+Workers can flag disposable test output for later review. Files remain in place while work is active, including retries and checks. At final acceptance, the agent considers whether anything still needs each original and records a reason for the files it selects. Uncertain files stay unpacked. There is no timer or unattended purge.
+
+Before writing a ZIP, AMS samples the selected data in memory. It skips tiny files, common compressed formats and poor candidates. It verifies the archive and replaces originals only if the savings justify it. Archived text can be read directly. Restoring leaves the ZIP intact and prevents automatic repacking of the same unchanged files.
+
+> Find the old compatibility test log and show me the lines around the first failure. Read them from the archive if possible.
+
+For older folders, ask the agent to review the files and references first. Existing unclassified folders stay untouched. Storage operations are local. A ZIP stored on the same drive still needs a backup elsewhere.
+
+| Ask Local AMS for | What happens |
+| --- | --- |
+| ProjectManifestAudit | Review unknown files, dependencies and classifications without changing them. |
+| ProjectClean | Preview eligible leftovers from completed work. Authorized cleanup moves them to recoverable quarantine. |
+| ProjectDoneClean | After you declare the entire project finished, audit first and review all explicitly disposable artifacts, including tracked ones. |
+| Restore a batch | Check for conflicts and recover the selected archived or quarantined files. |
+
+Use the names in chat. Some apps also support slash commands. Quarantine alone does not reclaim space.
+
+## History and rebuilding
+
+Three records answer different questions.
+
+| Ask | Record |
+| --- | --- |
+| Where is this feature implemented and what calls it? | The code map links behavior, source and intended contracts. |
+| Why did we change it and what failed before that? | The work journal records objectives, checkpoints, decisions, attempts, outcomes, evidence and file references across runs. |
+| How would I build it again? | The versioned blueprint records requirements, architecture, components, contracts, data, dependencies, configuration, inputs, assembly, tests and operations. |
+
+> Start with the blueprint in docs/design.md. Preserve that version, track our decisions and update the rebuild instructions as the project changes.
+
+AMS keeps the starting document as a historical reference. It records changes in its own versioned blueprint. It can also develop the blueprint from the project and your requirements when you have no starting document. Product changes and material decisions trigger review before final acceptance. Ask for an earlier version, a decision and its rationale, or a Markdown copy of the current design. Long records can be read one section at a time.
+
+> Show me the decision that changed save compatibility. Find the original requirement, the affected checks and any later reversal.
+
+On upgrade AMS can recover existing worker receipts and the last saved run. It cannot reconstruct discarded conversations or actions an earlier tool never recorded. Accurate coverage depends on workers reporting changes. Native command arguments, credentials and raw transcripts should stay out of the journal. Keep private records protected.
+
+### Make and test a recovery package
+
+> Prepare a private recovery ZIP from the approved source, build scripts, tests, lockfiles and assets. Include the blueprint and work history. Report omitted inputs, then restore into a new folder and verify the build there.
+
+The agent reviews the exact file selection, compares it with Git when available and creates a verified ZIP under `.local-ams/rebuild/`. It includes selected files, earlier design revisions and a portable journal. Original scratch archives, the live database, Git history, separate data backups and external services remain separate. Keep a verified copy on another protected drive. Recovery ZIPs are unencrypted. Treat the package as private even if the software is public.
+
+A verified ZIP proves the selected bytes survived. A successful rebuild requires a separate clean build and behavior checks. Ask for a rehearsal before relying on it. For reconstruction without the original source, have a fresh worker implement from the blueprint and compare results against the recorded acceptance examples. Record missing details and repeat only the checks affected.
+
 ## Projects with several deliverables
 
 Describe the outcome, how you will know it works and any limits. Local AMS can track a larger project across multiple assignments. You can still ask for a quick fix without setting up a project plan.
@@ -50,6 +113,10 @@ Describe the outcome, how you will know it works and any limits. Local AMS can t
 > Use Local AMS to track this as one project. Add CSV export, update the help page and give me a sample file. Check that fields containing commas and accented characters survive a round trip. Keep the work local.
 
 The coordinator records each requirement and gives one specialist at a time the work it can start. If the export works but the help page is missing, the project stays open. If the file format changes, the coordinator revisits the checks that depended on it. A fresh reviewer checks the final result against your original request.
+
+For smaller coding jobs the agent also tracks the requested result. Discovery alone cannot complete a fix. If a test depends on a file that changes before acceptance, AMS reopens the affected check. For instance, a settings screen may update correctly while reopening the app still loses the setting.
+
+The development loop draws on [Lauren Tan’s pstack](https://github.com/cursor/plugins/tree/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack). It uses focused experiments, reusable regression checks, performance comparisons and explicit decision records. Specialists consult the relevant methods on demand. The existing coordinator handles continuation, with one active worker. No additional model, scheduled job or pstack installation is needed.
 
 ### Research and setup
 

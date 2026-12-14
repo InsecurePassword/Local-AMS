@@ -6,6 +6,8 @@ Give your coding agent a goal. Local AMS breaks the work into tasks, sends each 
 
 Use it for coding, bug fixes, reviews and game development. For [projects with several deliverables](Local-AMS-Integrated-Guide.md#projects-with-several-deliverables), Local AMS tracks what still needs work and what has passed its checks.
 
+**Project hygiene is automatic in Local AMS.** Each worker gets dedicated folders inside the project. Old test output can be compressed once it is no longer needed. The [work history and rebuild blueprint](Local-AMS-Integrated-Guide.md#history-and-rebuilding) help you trace decisions and recreate a project later. [See how files are organized](Local-AMS-Integrated-Guide.md#where-work-files-go).
+
 The core includes [FFXIV Dalamud plugin development](Local-AMS-Integrated-Guide.md#ffxiv-dalamud-plugin-development) and [reverse engineering](Local-AMS-Integrated-Guide.md#reverse-engineering). Both load on demand. No separate skills or MCP server are required.
 
 All **184 Godot, Bevy, and shared topics** in the game pack come from [Game Dev Agentic Skills](https://github.com/thedivergentai/Game-Dev-Agentic-Skills), created by [Divergent AI](https://github.com/thedivergentai) and its contributors. Local AMS loads their guidance as needed, so you only install the core and one game pack.
@@ -69,6 +71,10 @@ Use the command for your app in PowerShell, Bash, or Zsh.
 
 > Use Local AMS to reproduce the crash when I reopen a saved project, fix the cause, and verify that old saves still load.
 
+**Pick up a project**
+
+> Use Local AMS. Find the last change to save loading, explain why we made it and continue from the last verified result. Keep the rebuild blueprint current.
+
 **Build a project**
 
 > Use Local AMS to build a local website preview, check it on desktop and mobile, and review its titles, links and search metadata. Keep it private.
@@ -96,5 +102,7 @@ The game pack can work with [GDHarness](https://github.com/Aureliolo/gdharness) 
 ## Credits
 
 Local AMS uses the [MIT license](LICENSE). The bundled [Game Dev Agentic Skills](https://github.com/thedivergentai/Game-Dev-Agentic-Skills) collection by Divergent AI retains its [LGPL v3 license](licenses/LGPL-3.md).
+
+Local AMS adapts selected engineering methods from [pstack](https://github.com/cursor/plugins/tree/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack) by **Lauren Tan (Poteto)**, including outcome checks, decision history and targeted verification. [MIT license](licenses/pstack-MIT.txt).
 
 Thanks to [morluto and the REA contributors](https://github.com/morluto/rea) for the command-line tools and to [aicodeking’s LeanREA](https://github.com/aicodeking/leanrea) for inspiring the local fallback.
