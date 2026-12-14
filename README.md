@@ -22,7 +22,7 @@ Replace **OpenCode** with your app's name. You can also name several apps and as
 
 ## Install it yourself
 
-You need [Python 3.10 or newer](https://www.python.org/downloads/) and an agent that can run commands. The full coordinator also needs permission to start subagents. If your app can only load skills, you can still use the game pack directly.
+You need [Python 3.10 or newer](https://www.python.org/downloads/) and an agent that can run commands. The full coordinator also needs permission to start subagents. An app with file and command access can use the game pack directly even without subagents.
 
 Extract the ZIP and open a terminal in the extracted folder. Choose the setup that fits your app. On macOS and Linux, use `python3` instead of `py -3`. The same commands also update a previous supported installation.
 
@@ -32,11 +32,11 @@ Extract the ZIP and open a terminal in the extracted folder. Choose the setup th
 py -3 Install-Local-AMS-Integrated.py --agent --upgrade
 ```
 
-Open your project, select **ams-orchestrator**, and describe what you want done. Your usual default agent stays in place.
+Open your project, select **ams-orchestrator**, and describe what you want done. Your usual default agent stays in place. If you already use a primary that can delegate, you can omit `--agent` and ask that primary to use Local AMS.
 
 ### Codex, Gemini CLI, Qwen Code, Cursor, GitHub Copilot, Pi, Kilo Code, Goose and more
 
-These apps can share one installation under your home folder. Run this **once** in PowerShell, Bash, or Zsh.
+If your apps read `~/.agents/skills`, run this **once** for all of them. Otherwise use the [active skills location](Local-AMS-Integrated-Guide.md#other-setups) for each app.
 
 ```sh
 py -3 Install-Local-AMS-Integrated.py --config-root "$HOME/.agents" --upgrade
@@ -87,7 +87,7 @@ Use the command for your app in PowerShell, Bash, or Zsh.
 
 > Use Local AMS to compare these two saves from my game. Can you tell where the level number is stored? Show the evidence and flag any guesses. Leave the files untouched and don't run the game.
 
-Local AMS uses the [REA command line](https://github.com/morluto/rea) when installed and falls back to local file checks when it can.
+Local AMS uses the [REA command line](https://github.com/morluto/rea) when available and permitted. It falls back to local file checks when it can.
 
 **Work on a game**
 

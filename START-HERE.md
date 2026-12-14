@@ -1,33 +1,50 @@
-# Install Local AMS 1.0 for the user
+# Install or update Local AMS 1.0
 
-Work on the user's computer, in the account that runs their coding app. Complete the installation and verify it. Use the offline Python installer next to this file. The core includes project workflows, Dalamud plugin development and reverse engineering. The game pack includes all 184 game topics. Project hygiene, work history, rebuild blueprints and focused engineering methods are built into the core. There is no separate activation or registration step. Preserve existing project records, working files, quarantine and archives on upgrade. Never register a second cleanup process or install an extra collection for these features.
+## Scope of this installation
 
-1. Identify the requested app and its active configuration. Look for existing Local AMS installations and project overrides. Prefer the existing location. Avoid duplicate copies when several apps share a skills folder. Never install in every project. If you cannot tell which of two conflicting installations is active, explain the choice to the user.
-2. Check that Python 3.10 or newer is available with SQLite. Use the correct launcher for this computer. Let active Local AMS jobs finish before replacing their files.
-3. Choose the matching command below. Use the actual home folder of the user running the app. For custom locations, pass the directory containing the skills folder. For an existing OpenCode project installation, use --project with the project root.
-4. Run the chosen command with --dry-run added. Check the destinations. If the preview succeeds, run the command normally. Then replace --upgrade with --check and verify the result. Preserve the user's other settings, agents, skills, projects and backups. Stop on an installation conflict without overwriting custom files.
+Install the bundled core and game pack for the requested app, unless the user selected just one. The core already includes work tracking, project hygiene, rebuild blueprints, reverse engineering and Dalamud guidance. The game pack contains all 184 topics. No separate activation or per-topic installation is needed.
 
-| App | Command in PowerShell |
+**During installation and its checks only**, use the offline installer and bundled samples. Leave games, launchers, plugins, external tools and MCP servers alone. No REA, LeanREA, FFXIV, Dalamud or engine installation is required. Do not start project work, run cleanup, compress or restore files, or change app settings, global temporary folders or existing project records.
+
+**For later project work**, follow the user's request, project rules and available permissions. Installing Local AMS neither grants nor revokes permission to use external tools. See the [guide](Local-AMS-Integrated-Guide.md) for optional integrations.
+
+## Choose the destination
+
+1. Work in the account that runs the app. Confirm Python 3.10+ with SQLite. Wait for AMS jobs and their tools to finish before upgrading. Leave user applications running.
+2. Identify the active skills directory, including project overrides. Reuse it and avoid duplicate installations. If conflicting copies are active, resolve the destination before writing. Never install across unrelated projects.
+3. Open a terminal in the extracted folder. Use the matching command below. In Bash or Zsh replace `py -3` with `python3`. A custom `--config-root` takes the directory **containing** `skills`. For an OpenCode project install use `--project "path/to/project"` instead of --config-root. Use dedicated physical folders, never a drive root.
+
+| Destination | PowerShell command |
 | --- | --- |
-| OpenCode | `py -3 Install-Local-AMS-Integrated.py --agent --upgrade` |
-| Shared Agent Skills apps including Codex, Gemini CLI, Qwen Code, Pi and Cursor | `py -3 Install-Local-AMS-Integrated.py --config-root "$HOME/.agents" --upgrade` |
+| OpenCode with optional primary agent | `py -3 Install-Local-AMS-Integrated.py --agent --upgrade` |
+| Apps configured for shared Agent Skills, including Codex | `py -3 Install-Local-AMS-Integrated.py --config-root "$HOME/.agents" --upgrade` |
 | Claude Code | `py -3 Install-Local-AMS-Integrated.py --config-root "$HOME/.claude" --upgrade` |
 | Cline | `py -3 Install-Local-AMS-Integrated.py --config-root "$HOME/.cline" --upgrade` |
 
-Use `python3` in Bash or Zsh. Only OpenCode needs `--agent`. The RE roles prefer an existing REA command-line installation. They can also check files locally. Do not install individual game topics, plugins, servers, REA, LeanREA, FFXIV, Dalamud or other dependencies. Do not launch or change any game or launcher. Do not register or connect to an MCP server for these checks. Leave the user's app and server settings unchanged.
+Use `--agent` only to add or verify OpenCode's optional `ams-orchestrator` primary. Omit it for an existing delegating primary or a game pack without the core. For a single component append `--core-only` or `--game-only` throughout.
 
-Confirm local-ams and local-ams-gamedev are present in the selected skills directory. For OpenCode also verify the ams-orchestrator agent. From the configuration root, run the following with the available Python launcher.
+## Install and verify
 
-```sh
+1. Preview the chosen command with `--dry-run` added. Verify every destination. Stop on conflicts and preserve custom files and backups.
+2. Run the previewed command without `--dry-run`. Replace `--upgrade` with `--check` and run again. Require `Verified.` for the selected files and optional primary.
+3. In the reported installation path, find the folder containing `skills` and change into it. For default OpenCode use `$HOME/.config/opencode`. Run only the checks for installed components.
+
+**Core**
+
+```powershell
 py -3 skills/local-ams/scripts/ams.py validate
-py -3 skills/local-ams/scripts/re_cli.py locate .
 py -3 skills/local-ams/scripts/re_local.py skills/local-ams/references/flows/reverse.md --count 8
+```
+
+Expect `valid` to be true and the bundled file sample to report `reverse.md`, offset 0 and length 8. Neither check uses external software or user files.
+
+**Game pack**
+
+```powershell
 py -3 skills/local-ams-gamedev/scripts/games.py brief godot-characterbody-2d
 py -3 skills/local-ams-gamedev/scripts/games.py read bevy-save-load --line 1
 ```
 
-Check that `validate` succeeds and that `skills/local-ams/references/dalamud/entry.md` exists. The `locate` command looks for a separate REA launcher without running it. A missing candidate is fine. The reader check uses only the first eight bytes of the core's own reverse engineering guide. Look for `reverse.md`, an offset of `0` and a length of `8`. These checks need no user files or live services.
+Expect a Godot brief and a Bevy excerpt. No editor needs to run.
 
-Confirm the core contains scripts/workspace.py, scripts/tracking.py, scripts/project_hygiene.py and scripts/rebuild.py. Never use a drive root as a project or configuration directory. Leave user and system temporary folder settings alone. Do not run any cleanup, compression or restoration during installation.
-
-Check what the app can actually discover if possible. Report installation paths, checks, backups and how to start. Be clear if the app needs a fresh session or lacks subagent support. Do not start work on the user's project.
+Check app discovery if available. Report installed paths, checks, backups and [how to start](README.md#install-it-yourself). Distinguish verified files from discovery and actual delegation. Mention any need for a fresh session or missing subagent support.

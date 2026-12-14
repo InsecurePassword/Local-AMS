@@ -6,7 +6,7 @@
 
 ## Other setups
 
-For most apps, use the [installation table](README.md#install-it-yourself). The installer accepts a custom configuration folder. If your app looks for skills in `MyApp/skills`, give the installer the `MyApp` folder. It creates the two skill folders inside it. Only OpenCode uses the optional primary agent.
+For most apps, use the [installation table](README.md#install-it-yourself). The installer accepts a custom configuration folder. If your app looks for skills in `MyApp/skills`, give the installer the `MyApp` folder. It creates the two skill folders inside it. Only OpenCode uses the optional primary agent. For a core-only or game-only install, select the same component on every check and upgrade.
 
 To share skills with compatible apps in just one project, open a terminal in the project folder and run the installer from its download location. Replace the example installer path with yours.
 
@@ -14,20 +14,20 @@ To share skills with compatible apps in just one project, open a terminal in the
 py -3 "path/to/Install-Local-AMS-Integrated.py" --config-root ".agents" --upgrade
 ```
 
-In a fresh session ask the agent to list the available Local AMS skills. Look for `local-ams` and `local-ams-gamedev`. If one is missing, check the active project, skills settings and whether a project copy is taking priority. If your app can load skills but cannot start workers, ask for `local-ams-gamedev` directly. A model chat window without file or command access cannot run the coordinator.
+In a fresh session ask the agent to list the available Local AMS skills. Look for `local-ams` and `local-ams-gamedev`. If one is missing, check the active project, skills settings and whether a project copy is taking priority. If your app can load skills and run local commands but cannot start workers, ask for `local-ams-gamedev` directly. A model chat window without file or command access cannot run the coordinator.
 
 For help with each app's settings, see the official guides for [OpenCode](https://opencode.ai/docs/skills/), [Claude Code](https://code.claude.com/docs/en/skills), [Codex](https://developers.openai.com/codex/skills/), [Gemini CLI](https://geminicli.com/docs/cli/skills/), [Qwen Code](https://qwenlm.github.io/qwen-code-docs/en/users/features/skills/), [Pi](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/skills.md), [Cursor](https://cursor.com/docs/context/skills), [Copilot](https://docs.github.com/en/copilot/concepts/agents/about-agent-skills), [Cline](https://docs.cline.bot/features/skills) and [Kilo Code](https://kilo.ai/docs/customize/skills).
 
 ## Install or upgrade OpenCode
 
-Save the Python installer in a convenient folder. Let any active Local AMS run finish or pause safely before replacing its files. Open PowerShell in the download folder and run the following with Python 3.10 or later and SQLite support.
+Save the Python installer in a convenient folder. Wait for all Local AMS workers and their tools to stop before replacing files. Pausing the coordinator alone may leave a worker running. Open PowerShell in the download folder and run the following with Python 3.10 or later and SQLite support.
 
 ```powershell
 py -3 .\Install-Local-AMS-Integrated.py --agent --upgrade
 py -3 .\Install-Local-AMS-Integrated.py --agent --check
 ```
 
-The first command also handles a fresh install. Use `python` if you do not have the Windows Python launcher. Open the project in OpenCode and select **ams-orchestrator**. The installer leaves your default agent, model, MCP configuration, other skills and project files alone. The installer and all included specialist material work offline.
+The first command also handles a fresh install. Use `python` if you do not have the Windows Python launcher. Open the project in OpenCode and select **ams-orchestrator**. The installer leaves your default agent, model, MCP configuration, other skills and project files alone. Installation and the bundled references work offline. Later tasks may need project tools, live services or separate permission.
 
 If you installed the previous version with a project or custom location, repeat that option on both commands. Otherwise the location is your account's `~/.config/opencode` directory.
 
@@ -41,7 +41,7 @@ If you installed the previous version with a project or custom location, repeat 
 | `--config-root "path/to/config"` | Choose a custom configuration root. |
 | `--core-only` or `--game-only` | Update just one component. Use the matching pair for automatic task routing. |
 
-If you need to roll back, stop active work, move just the newly installed components out of the skills directory and restore the previous components from `.local-ams-backups/prior-*` under the configuration root. Leave other skills and your project's `.local-ams` history in place.
+If you need to roll back, wait for active work to finish, move just the newly installed components out of the skills directory and restore the previous components from `.local-ams-backups/prior-*` under the configuration root. Leave other skills and your project's `.local-ams` history in place.
 
 ## Where work files go
 
@@ -59,11 +59,11 @@ Open the project folder and use Local AMS as usual. File organization is active 
 
 The project also has a private inventory named `.project-hygiene-…json`. Keep it with the project. Back it up with the private records. Exclude local records and temporary output from commits, shared builds and cleanup utilities. If you already use Project Hygiene, Local AMS can reuse its matching inventory. Avoid running two cleanup processes together.
 
-The command runner redirects temporary folders for the process it launches and refuses drive roots. It leaves your computer's global settings alone. A program can still use a hardcoded path, and a harness can write its own logs outside the project. For strict containment use a filesystem sandbox with the project as its only writable location. Sessions outside Local AMS do not inherit these controls.
+Local AMS directs workers to use its command runner for tools that can write files. The runner redirects temporary folders for processes it launches and refuses drive roots. It leaves your computer's global settings alone. A program can still use a hardcoded path, and a harness can write its own logs outside the project. For strict containment use a filesystem sandbox with the project as its only writable location. Sessions outside Local AMS do not inherit these controls.
 
 ### Compress once the work is finished
 
-Workers can flag disposable test output for later review. Files remain in place while work is active, including retries and checks. At final acceptance, the agent considers whether anything still needs each original and records a reason for the files it selects. Uncertain files stay unpacked. There is no timer or unattended purge.
+Workers can flag disposable test output for later review. Files remain in place while work is active, including retries and checks. Ordinary cleanup leaves nominated files alone. At final acceptance, the agent considers whether anything still needs each original and records a reason for the files it selects. Uncertain files stay unpacked. There is no timer or unattended purge.
 
 Before writing a ZIP, AMS samples the selected data in memory. It skips tiny files, common compressed formats and poor candidates. It verifies the archive and replaces originals only if the savings justify it. Archived text can be read directly. Restoring leaves the ZIP intact and prevents automatic repacking of the same unchanged files.
 
@@ -114,7 +114,7 @@ Describe the outcome, how you will know it works and any limits. Local AMS can t
 
 The coordinator records each requirement and gives one specialist at a time the work it can start. If the export works but the help page is missing, the project stays open. If the file format changes, the coordinator revisits the checks that depended on it. A fresh reviewer checks the final result against your original request.
 
-For smaller coding jobs the agent also tracks the requested result. Discovery alone cannot complete a fix. If a test depends on a file that changes before acceptance, AMS reopens the affected check. For instance, a settings screen may update correctly while reopening the app still loses the setting.
+For smaller coding jobs the agent also tracks the requested result. Discovery alone cannot complete a fix. When a file recorded as a test input changes, AMS flags the affected check for review. For instance, a settings screen may update correctly while reopening the app still loses the setting.
 
 The development loop draws on [Lauren Tan’s pstack](https://github.com/cursor/plugins/tree/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack). It uses focused experiments, reusable regression checks, performance comparisons and explicit decision records. Specialists consult the relevant methods on demand. The existing coordinator handles continuation, with one active worker. No additional model, scheduled job or pstack installation is needed.
 
@@ -159,8 +159,8 @@ Use the core skill, `local-ams`, to document a format, preserve old data or make
 Local AMS assigns one worker at a time. You can ask in plain language and let it choose each role.
 
 1. **A41 investigates.** It records where it found each clue and separates observations from guesses. For example, several values might change between saves. A change from 3 to 4 alone cannot establish which value tracks the level.
-2. **A42 checks the findings independently.** Once A41 submits its findings, Local AMS automatically gives a fresh reviewer a reference to the saved findings and checks that they stay unchanged during review. A42 checks the original evidence without editing it and reports which claims hold up, which fail and which remain uncertain.
-3. **A19 verifies the result.** After any requested corrections and rechecks, a fresh verifier compares the whole result with your original goal. A completed review can still uncover errors.
+2. **A42 checks the findings independently.** In the dedicated reverse engineering workflow, once A41 submits its findings, Local AMS automatically gives a fresh reviewer a reference to the saved findings and checks that they stay unchanged during review. A42 checks the original evidence without editing it and reports which claims hold up, which fail and which remain uncertain.
+3. **A19 verifies the result.** After any requested corrections and rechecks, a fresh verifier compares the whole result with your original goal. A completed review can still uncover errors. For a claim discovered in another workflow, the coordinator assigns the independent review explicitly.
 
 For an **audit only**, provide the existing claims and their original evidence. Local AMS starts with A42 and skips repairs. A19 checks whether the report covers your request, even when the report finds mistakes.
 
@@ -168,7 +168,7 @@ For an **audit only**, provide the existing claims and their original evidence. 
 
 ### Using REA without an MCP server
 
-Only the two RE roles look for [REA by morluto](https://github.com/morluto/rea). If the [REA CLI](https://github.com/morluto/rea/blob/main/docs/getting-started/cli.md) is installed, the worker runs it directly. It looks up relevant commands in small groups, keeps large reports in authorized files and passes the next worker only the details it needs. This also lets a worker discover new commands as you update REA.
+Only the two RE roles look for [REA by morluto](https://github.com/morluto/rea). If the [REA CLI](https://github.com/morluto/rea/blob/main/docs/getting-started/cli.md) is available, trusted and permitted, the worker runs it directly. It looks up relevant commands in small groups, keeps large reports in authorized files and passes the next worker only the details it needs. This also lets a worker discover new commands as you update REA.
 
 If you already use REA, make its trusted `rea` or `rea-agents` launcher available on your app’s PATH. For a portable copy, you can give the agent the path to the launcher or set `LOCAL_AMS_REA` to its absolute path before starting your app. Keep the launcher outside the project being inspected. To add REA separately, see its [installation guide](https://github.com/morluto/rea/blob/main/docs/getting-started/installation.md). The Local AMS installer leaves your existing tools alone.
 
@@ -225,7 +225,7 @@ A development bridge can expose its own tools or helper skill. Local AMS cannot 
 
 ## Optional checks
 
-The following PowerShell examples assume a global installation. They are useful for inspecting a route or debugging a worker report. They are unnecessary for normal playtesting and development.
+Run these PowerShell examples from the actual project directory. They assume a global OpenCode installation. They are useful for inspecting a route or debugging a worker report. They are unnecessary for normal playtesting and development.
 
 ```powershell
 $skills = Join-Path $HOME ".config\opencode\skills"
@@ -235,8 +235,9 @@ py -3 $games route godot --query "jump buffer"
 py -3 $games brief godot-characterbody-2d --root .
 py -3 $games read godot-characterbody-2d --find "floor"
 py -3 $games brief bevy-save-load
-py -3 $core status
-py -3 $core history --limit 3
+$state = py -3 $core status | ConvertFrom-Json
+$state
+if ($state.run) { py -3 $core history --limit 3 }
 ```
 
 ## About the game pack
